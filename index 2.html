@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El Cactus — Intranet</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --or:#D85A30;--orl:#FAECE7;--orm:#F0997B;
+  --re:#A32D2D;--rel:#FCEBEB;--rem:#F7C1C1;
+  --am:#BA7517;--aml:#FAEEDA;--amm:#FAC775;
+  --te:#0F6E56;--tel:#E1F5EE;--tem:#9FE1CB;
+  --blue:#185FA5;--bluel:#E6F1FB;
+  --pur:#5B3FA6;--purl:#EDE8FB;
+  --bg:#F5F3EE;--card:#FFFFFF;--bdr:#E5E2DA;
+  --txt:#1A1A1A;--sub:#6B6860;--bg2:#F0EDE6;
+}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--txt);max-width:430px;margin:0 auto;padding-bottom:76px;min-height:100vh}
+.hdr{background:var(--or);padding:12px 16px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:40;box-shadow:0 1px 8px rgba(0,0,0,.15)}
+.hdr-title{color:#fff;font-size:16px;font-weight:700}
+.hdr-sub{color:rgba(255,255,255,.75);font-size:11px;margin-top:1px}
+.role-toggle{display:flex;background:rgba(0,0,0,.18);border-radius:20px;padding:2px}
+.rt{padding:5px 11px;border-radius:18px;border:none;background:none;color:rgba(255,255,255,.7);font-size:12px;cursor:pointer;font-weight:500}
+.rt.act{background:#fff;color:var(--or);font-weight:700}
+.page{display:none;padding:12px 12px 8px}.page.act{display:block}
+.bnav-wrap{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:var(--card);border-top:.5px solid var(--bdr);z-index:40;display:grid;box-shadow:0 -1px 8px rgba(0,0,0,.06)}
+.bnav-wrap.n4{grid-template-columns:repeat(4,1fr)}.bnav-wrap.b3{grid-template-columns:repeat(3,1fr)}
+.bn{padding:9px 4px 7px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;border:none;background:none;font-size:10px;color:var(--sub)}
+.bn.act{color:var(--or)}.bn i{font-size:22px}
+.banner{border-radius:12px;padding:12px 14px;margin-bottom:12px;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500;line-height:1.3}
+.banner i{font-size:18px;flex-shrink:0}
+.banner.rojo{background:var(--rel);color:var(--re)}.banner.naranja{background:var(--orl);color:var(--or)}.banner.verde{background:var(--tel);color:var(--te)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:14px}
+.stat{background:var(--card);border:.5px solid var(--bdr);border-radius:12px;padding:9px 8px;text-align:center}
+.sn{font-size:20px;font-weight:700}.sl{font-size:9px;color:var(--sub);margin-top:2px;line-height:1.2}
+.sn.red{color:var(--re)}.sn.am{color:var(--am)}.sn.te{color:var(--te)}.sn.pur{color:var(--pur)}
+.sec{font-size:11px;font-weight:700;color:var(--sub);text-transform:uppercase;letter-spacing:.07em;margin:14px 0 8px;display:flex;align-items:center;justify-content:space-between}
+.sec-btn{font-size:11px;padding:4px 10px;border-radius:10px;border:.5px solid var(--bdr);background:var(--card);cursor:pointer;color:var(--sub);text-transform:none;letter-spacing:0;font-weight:500}
+.badge{padding:3px 9px;border-radius:10px;font-size:11px;font-weight:600;white-space:nowrap;display:inline-block}
+.b-red{background:var(--rel);color:var(--re)}.b-am{background:var(--aml);color:var(--am)}.b-te{background:var(--tel);color:var(--te)}.b-blue{background:var(--bluel);color:var(--blue)}.b-gray{background:var(--bg2);color:var(--sub)}.b-or{background:var(--orl);color:var(--or)}.b-pur{background:var(--purl);color:var(--pur)}
+.card{background:var(--card);border-radius:13px;padding:13px 14px;margin-bottom:8px;border:.5px solid var(--bdr);box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.card.hot{border-color:var(--orm);border-width:1.5px}.card.done{opacity:.4}
+.card-row{display:flex;align-items:flex-start;gap:10px}
+.cv{font-size:13px;font-weight:600;color:var(--txt);margin-bottom:2px}.cd{font-size:12px;color:var(--sub);line-height:1.45}.cp{font-size:11px;color:var(--blue);margin-top:4px;font-weight:500}
+.chk{width:27px;height:27px;min-width:27px;border-radius:8px;border:2px solid var(--bdr);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:14px;flex-shrink:0;background:var(--card)}
+.chk.ok{background:var(--te);border-color:var(--te);color:#fff}
+.ac-piezas{background:var(--aml);border-radius:9px;padding:8px 11px;font-size:12px;color:var(--am);margin:7px 0 10px;line-height:1.45}
+.ac-piezas-lbl{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px;opacity:.7}
+.abtn{width:100%;padding:11px;border:none;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
+.abtn.primary{background:var(--or);color:#fff}.abtn.success{background:var(--te);color:#fff}.abtn.muted{background:var(--bg2);color:var(--sub);cursor:default}.abtn.purple{background:var(--pur);color:#fff}
+.prow{background:var(--card);border-radius:12px;padding:10px 13px;margin-bottom:7px;display:flex;align-items:center;gap:10px;border:.5px solid var(--bdr)}
+.pi{flex:1}.pv{font-size:13px;font-weight:600;color:var(--txt)}.pt{font-size:12px;color:var(--sub);margin-top:1px}.pr{font-size:10px;color:var(--or);margin-top:2px;font-weight:500}
+.icon-btn{width:29px;height:29px;border-radius:8px;border:.5px solid var(--bdr);background:var(--bg2);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:15px;color:var(--sub);flex-shrink:0}
+.icon-btn.del{background:var(--rel);border-color:var(--rem);color:var(--re)}
+.fveh{background:var(--card);border-radius:13px;padding:12px 14px;margin-bottom:8px;border:.5px solid var(--bdr);box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.fveh.alquiler{border-color:#7C5CBF;border-width:1.5px}.fveh.dekra-soon{border-color:var(--amm)}.fveh.dekra-expired{border-color:var(--rem)}
+.fveh-top{display:flex;align-items:center;gap:11px}
+.fveh-ico{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.fveh-ico.quad{background:var(--orl)}.fveh-ico.scooter{background:var(--tel)}
+.fv-name{font-size:13px;font-weight:700;color:var(--txt)}.fv-det{font-size:12px;color:var(--sub);margin-top:3px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.fv-notes{font-size:11px;color:var(--sub);margin-top:6px;padding:6px 9px;background:var(--bg2);border-radius:7px;line-height:1.4;font-style:italic}
+.fv-alquiler-info{font-size:11px;color:var(--pur);margin-top:6px;padding:6px 9px;background:var(--purl);border-radius:7px;line-height:1.4;font-weight:500}
+.fv-actions{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.fv-btn{flex:1;padding:8px 4px;border:none;border-radius:9px;font-size:11px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:3px;min-width:0}
+.fv-btn.rent{background:var(--purl);color:var(--pur)}.fv-btn.return{background:var(--tel);color:var(--te)}.fv-btn.maint{background:var(--aml);color:var(--am)}.fv-btn.edit{background:var(--bg2);color:var(--sub)}.fv-btn.baja{background:var(--rel);color:var(--re)}
+.bkpi{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.bk{background:var(--card);border-radius:13px;padding:12px 14px;border:.5px solid var(--bdr)}
+.bk-n{font-size:22px;font-weight:700;color:var(--txt)}.bk-l{font-size:11px;color:var(--sub);margin-top:2px}
+.maint-req{background:var(--card);border-radius:13px;padding:13px 14px;margin-bottom:8px;border:1.5px solid var(--amm)}
+.preset-card{background:var(--card);border-radius:12px;padding:12px 14px;margin-bottom:8px;border:.5px solid var(--bdr);display:flex;align-items:flex-start;gap:10px}
+.preset-ico{width:34px;height:34px;border-radius:9px;background:var(--aml);display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;margin-top:2px}
+
+/* veh selector for preset apply */
+.veh-sel-list{display:flex;flex-direction:column;gap:8px;max-height:280px;overflow-y:auto;margin-bottom:12px}
+.veh-sel-item{background:var(--bg2);border-radius:10px;padding:10px 12px;border:.5px solid var(--bdr);display:flex;align-items:center;gap:10px}
+.veh-sel-check{width:22px;height:22px;min-width:22px;border-radius:6px;border:2px solid var(--bdr);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:12px;background:var(--card)}
+.veh-sel-check.sel{background:var(--te);border-color:var(--te);color:#fff}
+.veh-sel-info{flex:1}
+.veh-sel-name{font-size:13px;font-weight:600;color:var(--txt)}
+.veh-sel-date{margin-top:4px}
+.veh-sel-date input{font-size:12px;padding:4px 8px;border:.5px solid var(--bdr);border-radius:7px;background:var(--card);color:var(--txt);width:140px}
+
+.mbg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:200;align-items:flex-end;justify-content:center}
+.mbg.open{display:flex}
+.modal{background:var(--card);border-radius:20px 20px 0 0;padding:16px 16px 40px;width:100%;max-width:430px;max-height:92vh;overflow-y:auto}
+.mh{width:36px;height:4px;background:var(--bdr);border-radius:2px;margin:0 auto 16px}
+.modal h3{font-size:16px;font-weight:700;margin-bottom:15px}
+.frow{margin-bottom:12px}
+.frow label{display:block;font-size:12px;color:var(--sub);margin-bottom:5px;font-weight:500}
+.frow select,.frow input,.frow textarea{width:100%;font-size:14px;padding:10px 11px;border:.5px solid var(--bdr);border-radius:10px;background:var(--card);color:var(--txt);-webkit-appearance:none}
+.frow textarea{height:72px;resize:none}
+.fbtn{width:100%;padding:13px;background:var(--or);color:#fff;border:none;border-radius:11px;font-size:14px;font-weight:600;cursor:pointer;margin-top:6px}
+.fbtn.sec{background:var(--bg2);color:var(--txt);margin-top:9px}.fbtn.dng{background:var(--rel);color:var(--re);margin-top:9px}.fbtn.purple{background:var(--pur);color:#fff}
+.tipo-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:6px}
+.tg{padding:16px 6px;border-radius:11px;border:.5px solid var(--bdr);cursor:pointer;text-align:center;font-size:12px;line-height:1.5;font-weight:500}
+.tg.acc{background:var(--rel);border-color:var(--rem);color:var(--re);font-weight:700}.tg.mant{background:var(--aml);border-color:var(--amm);color:var(--am);font-weight:700}.tg.rev{background:var(--tel);border-color:var(--tem);color:var(--te);font-weight:700}
+.rec-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.ro{padding:9px 6px;border-radius:10px;border:.5px solid var(--bdr);cursor:pointer;font-size:12px;text-align:center;color:var(--sub);font-weight:500}
+.ro.sel{border-color:var(--or);background:var(--orl);color:var(--or);font-weight:700}
+.tag-row{display:flex;gap:6px;flex-wrap:wrap}
+.tag{padding:6px 11px;border-radius:10px;font-size:12px;border:.5px solid var(--bdr);cursor:pointer;background:var(--bg2);color:var(--sub);font-weight:500}
+.tag.sel{background:var(--orl);border-color:var(--orm);color:var(--or);font-weight:700}
+.vt-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.vt{padding:11px;border-radius:10px;border:.5px solid var(--bdr);cursor:pointer;font-size:13px;text-align:center;color:var(--sub);font-weight:500}
+.vt.sel{border-color:var(--or);background:var(--orl);color:var(--or);font-weight:700}
+.dekra-box{background:var(--aml);border-radius:11px;padding:12px 13px;margin-top:12px;border:.5px solid var(--amm)}
+.dekra-box-title{font-size:11px;font-weight:700;color:var(--am);text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px;display:flex;align-items:center;gap:5px}
+/* location duration */
+.dur-row{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:10px}
+.dur-opt{padding:10px 4px;border-radius:9px;border:.5px solid var(--bdr);cursor:pointer;font-size:12px;text-align:center;color:var(--sub);font-weight:500}
+.dur-opt.sel{border-color:var(--pur);background:var(--purl);color:var(--pur);font-weight:700}
+.days-input{display:none;align-items:center;gap:8px;margin-bottom:10px}
+.days-input.show{display:flex}
+.days-input input{width:80px;font-size:18px;font-weight:700;text-align:center;padding:8px;border:.5px solid var(--bdr);border-radius:9px;background:var(--card);color:var(--txt)}
+.days-input span{font-size:13px;color:var(--sub)}
+
+.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:var(--te);color:#fff;padding:9px 18px;border-radius:20px;font-size:13px;font-weight:600;z-index:300;opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap;box-shadow:0 2px 12px rgba(0,0,0,.15)}
+.toast.show{opacity:1}
+.empty{font-size:13px;color:var(--sub);text-align:center;padding:20px 0}
+.sync-dot{width:7px;height:7px;border-radius:50%;background:#4ade80;display:inline-block;margin-right:5px;vertical-align:middle;flex-shrink:0}
+.sync-dot.loading{background:#fbbf24;animation:pulse 1s infinite}
+.sync-dot.error{background:#f87171}
+.sync-dot.connected{background:#4ade80}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div><div class="hdr-title">🌵 El Cactus</div><div class="hdr-sub">
+      <span id="hdr-date"></span>
+      &nbsp;·&nbsp;
+      <span class="sync-dot loading" id="sync-dot"></span>
+      <span id="sync-lbl" style="font-size:10px">...</span>
+    </div></div>
+  <div class="role-toggle">
+    <button class="rt act" id="r-atelier" onclick="setRol('atelier')">🔧 Atelier</button>
+    <button class="rt" id="r-boutique" onclick="setRol('boutique')">🏪 Boutique</button>
+  </div>
+</div>
+
+<!-- ATELIER PAGES -->
+<div class="page act" id="pg-tareas">
+  <div class="banner naranja" id="banner-n"><i class="ti ti-hand-stop"></i><span id="banner-n-txt">Cargando...</span></div>
+  <div class="stats">
+    <div class="stat"><div class="sn red" id="sn-rep">0</div><div class="sl">Reparaciones</div></div>
+    <div class="stat"><div class="sn am" id="sn-mant">0</div><div class="sl">Servicios</div></div>
+    <div class="stat"><div class="sn te" id="sn-done">0</div><div class="sl">Hechos</div></div>
+    <div class="stat"><div class="sn pur" id="sn-rent">0</div><div class="sl">En renta</div></div>
+  </div>
+  <div class="sec">🔴 Reparaciones en curso</div>
+  <div id="rep-atelier"></div>
+  <div class="sec">✅ Tareas de hoy</div>
+  <div id="task-atelier"></div>
+</div>
+
+<div class="page" id="pg-serv">
+  <div class="sec" style="margin-top:4px">📅 Próximos servicios</div>
+  <div id="plan-list"></div>
+</div>
+
+<div class="page" id="pg-flota-n">
+  <div class="sec" style="margin-top:4px">🏍 Estado de la flota</div>
+  <div id="flota-atelier"></div>
+</div>
+
+<!-- BOUTIQUE PAGES -->
+<div class="page" id="pg-boutique">
+  <div class="bkpi">
+    <div class="bk"><div class="bk-n" id="bk-dispo">—</div><div class="bk-l">✅ Disponibles</div></div>
+    <div class="bk"><div class="bk-n" id="bk-rent" style="color:var(--pur)">—</div><div class="bk-l">🔑 En renta</div></div>
+    <div class="bk"><div class="bk-n" id="bk-rep" style="color:var(--re)">—</div><div class="bk-l">🔴 Reparación</div></div>
+    <div class="bk"><div class="bk-n" id="bk-mant" style="color:var(--am)">—</div><div class="bk-l">🔧 Mantenimiento</div></div>
+  </div>
+  <div class="sec" id="sec-pending-maint" style="display:none">🔔 Solicitudes de mantenimiento</div>
+  <div id="pending-maint-list"></div>
+  <div class="sec">🔴 Reparaciones — acción requerida</div>
+  <div id="rep-boutique"></div>
+</div>
+
+<div class="page" id="pg-flota-b">
+  <div class="sec" style="margin-top:4px">🏍 Gestión de flota
+    <button class="sec-btn" onclick="abrirFlota()">+ Agregar</button>
+  </div>
+  <div style="display:flex;gap:6px;margin-bottom:10px;overflow-x:auto;padding-bottom:2px">
+    <button class="tag sel" id="ftab-all" onclick="setFiltro('all')">Todos</button>
+    <button class="tag" id="ftab-disponible" onclick="setFiltro('disponible')">Disponibles</button>
+    <button class="tag" id="ftab-alquiler" onclick="setFiltro('alquiler')">En renta</button>
+    <button class="tag" id="ftab-mantenimiento" onclick="setFiltro('mantenimiento')">Mantenimiento</button>
+    <button class="tag" id="ftab-accidente" onclick="setFiltro('accidente')">Reparación</button>
+  </div>
+  <div id="flota-boutique"></div>
+</div>
+
+<div class="page" id="pg-presets">
+  <div class="sec" style="margin-top:4px">⚙️ Preajustes de mantenimiento
+    <button class="sec-btn" onclick="abrirPreset()">+ Nuevo</button>
+  </div>
+  <div style="font-size:12px;color:var(--sub);margin-bottom:12px;padding:9px 12px;background:var(--aml);border-radius:10px;line-height:1.5">
+    🔁 Define una tarea de mantenimiento <strong>una sola vez</strong>, selecciona los vehículos y la fecha del último servicio de cada uno. El sistema calcula cuándo debe hacerse el próximo.
+  </div>
+  <div id="presets-list"></div>
+</div>
+
+<!-- NAV -->
+<nav class="bnav-wrap n4" id="bnav">
+  <button class="bn act" id="bn-t" onclick="irA('tareas')"><i class="ti ti-checkbox"></i>Tareas</button>
+  <button class="bn" id="bn-s" onclick="irA('serv')"><i class="ti ti-calendar"></i>Servicios</button>
+  <button class="bn" id="bn-f" onclick="irA('flota-n')"><i class="ti ti-motorbike"></i>Flota</button>
+  <button class="bn" id="bn-add" onclick="abrir('m-tipo')"><i class="ti ti-plus"></i>Agregar</button>
+  <button class="bn" id="bn-b" onclick="irA('boutique')" style="display:none"><i class="ti ti-layout-dashboard"></i>Panel</button>
+  <button class="bn" id="bn-fb" onclick="irA('flota-b')" style="display:none"><i class="ti ti-motorbike"></i>Flota</button>
+  <button class="bn" id="bn-pr" onclick="irA('presets')" style="display:none"><i class="ti ti-settings"></i>Preajustes</button>
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<!-- MODALS -->
+
+<!-- TIPO -->
+<div class="mbg" id="m-tipo" onclick="if(event.target===this)cerrar('m-tipo')">
+  <div class="modal"><div class="mh"></div><h3>¿Qué agregar?</h3>
+    <div class="tipo-grid">
+      <div class="tg acc" onclick="cerrar('m-tipo');fillSel('a-veh');abrir('m-rep')">🔴<br>Reparación</div>
+      <div class="tg mant" onclick="cerrar('m-tipo');abrirServ()">🔧<br>Servicio</div>
+      <div class="tg rev" onclick="cerrar('m-tipo');fillSel('r-veh');abrir('m-rev')">✔️<br>Revisión</div>
+    </div>
+  </div>
+</div>
+
+<!-- REPARACIÓN (ex accidente) -->
+<div class="mbg" id="m-rep" onclick="if(event.target===this)cerrar('m-rep')">
+  <div class="modal"><div class="mh"></div><h3>🔴 Registrar reparación</h3>
+    <div class="frow"><label>Vehículo</label><select id="a-veh"></select></div>
+    <div class="frow"><label>Diagnóstico</label><textarea id="a-diag" placeholder="¿Qué pasó? Describe el daño..."></textarea></div>
+    <div class="frow"><label>Piezas a pedir <span style="font-weight:400;color:var(--am)">(boutique las ordena)</span></label>
+      <textarea id="a-piezas" placeholder="ej: belt transmisión, bearing diff #24..." style="height:60px"></textarea>
+    </div>
+    <button class="fbtn" onclick="guardarRep()">📤 Enviar a boutique</button>
+    <button class="fbtn sec" onclick="cerrar('m-rep')">Cancelar</button>
+  </div>
+</div>
+
+<!-- SERVICIO -->
+<div class="mbg" id="m-serv" onclick="if(event.target===this)cerrar('m-serv')">
+  <div class="modal"><div class="mh"></div><h3>🔧 Planificar servicio</h3>
+    <div class="frow"><label>Vehículo</label><select id="s-veh"></select></div>
+    <div class="frow"><label>Tipo de servicio</label>
+      <div class="tag-row" id="s-tags">
+        <span class="tag sel" onclick="selTag(this,'s-tags')">Cambio aceite</span>
+        <span class="tag" onclick="selTag(this,'s-tags')">Llantas</span>
+        <span class="tag" onclick="selTag(this,'s-tags')">Frenos</span>
+        <span class="tag" onclick="selTag(this,'s-tags')">Filtros</span>
+        <span class="tag" onclick="selTag(this,'s-tags')">Carburador</span>
+        <span class="tag" onclick="selTag(this,'s-tags')">Transmisión</span>
+        <span class="tag" onclick="selTag(this,'s-tags')">Revisión general</span>
+        <span class="tag" onclick="selTag(this,'s-tags')">Dekra</span>
+        <span class="tag" onclick="selTag(this,'s-tags')">Otro</span>
+      </div>
+    </div>
+    <div class="frow" id="s-otro-row" style="display:none"><label>Especificar</label><input type="text" id="s-otro"></div>
+    <div class="frow"><label>Fecha</label><input type="date" id="s-fecha"></div>
+    <div class="frow"><label>Notas</label><input type="text" id="s-notas" placeholder="ej: aceite 10W-40..."></div>
+    <button class="fbtn" onclick="guardarServ()">Guardar</button>
+    <button class="fbtn sec" onclick="cerrar('m-serv')">Cancelar</button>
+  </div>
+</div>
+
+<!-- REVISIÓN -->
+<div class="mbg" id="m-rev" onclick="if(event.target===this)cerrar('m-rev')">
+  <div class="modal"><div class="mh"></div><h3>✔️ Revisión rápida</h3>
+    <div class="frow"><label>Vehículo</label><select id="r-veh"></select></div>
+    <div class="frow"><label>Notas</label><textarea id="r-desc" placeholder="ej: frenos OK, aceite bajo en quad #9..."></textarea></div>
+    <div class="frow"><label>Prioridad</label>
+      <select id="r-prio"><option value="p1">🔴 Urgente</option><option value="p2" selected>🟡 Esta semana</option><option value="p3">🟢 Sin prisa</option></select>
+    </div>
+    <button class="fbtn" onclick="guardarRev()">Guardar</button>
+    <button class="fbtn sec" onclick="cerrar('m-rev')">Cancelar</button>
+  </div>
+</div>
+
+<!-- FLOTA -->
+<div class="mbg" id="m-flota" onclick="if(event.target===this)cerrar('m-flota')">
+  <div class="modal"><div class="mh"></div>
+    <h3 id="flota-modal-h">🏍 Agregar vehículo</h3>
+    <div class="frow"><label>Tipo</label>
+      <div class="vt-row"><div class="vt sel" id="vt-quad" onclick="selVT('quad')">🏍 Quad</div><div class="vt" id="vt-scooter" onclick="selVT('scooter')">🛵 Scooter</div></div>
+    </div>
+    <div class="frow"><label>Número / nombre interno</label><input type="text" id="fv-nom" placeholder="ej: Quad #22"></div>
+    <div class="frow"><label>Placa (opcional)</label><input type="text" id="fv-placa" placeholder="ej: CRC-XXXXXX"></div>
+    <div class="frow"><label>Estado</label>
+      <select id="fv-est"><option value="disponible">✅ Disponible</option><option value="mantenimiento">🔧 Mantenimiento</option><option value="accidente">🔴 Reparación</option></select>
+    </div>
+    <div class="frow"><label>📝 Notas internas (opcional)</label>
+      <textarea id="fv-notes" placeholder="ej: el #22 tiene las llaves del #11..."></textarea>
+    </div>
+    <div class="dekra-box">
+      <div class="dekra-box-title"><i class="ti ti-clipboard-check" style="font-size:14px"></i>Control Técnico — Dekra</div>
+      <div class="frow" style="margin-bottom:9px"><label>Fecha última Dekra</label><input type="date" id="fv-dekra-date"></div>
+      <div class="frow" style="margin-bottom:0"><label>Observaciones Dekra</label>
+        <textarea id="fv-dekra-notas" placeholder="ej: luces OK, frenos revisados..." style="height:52px"></textarea>
+      </div>
+      <p style="font-size:11px;color:var(--am);margin-top:7px;font-weight:500">⚠️ Se programa automáticamente cada 2 años.</p>
+    </div>
+    <button class="fbtn" onclick="guardarVeh()">Guardar</button>
+    <button class="fbtn sec" onclick="cerrar('m-flota')">Cancelar</button>
+  </div>
+</div>
+
+<!-- EN RENTA — durées 4h/8h/24h ou nb de jours -->
+<div class="mbg" id="m-rent" onclick="if(event.target===this)cerrar('m-rent')">
+  <div class="modal"><div class="mh"></div>
+    <h3>🔑 En renta — <span id="rent-nom"></span></h3>
+    <div class="frow">
+      <label>Duración</label>
+      <div class="dur-row" id="dur-row">
+        <div class="dur-opt sel" onclick="selDur(this,'4h')">4 horas</div>
+        <div class="dur-opt" onclick="selDur(this,'8h')">8 horas</div>
+        <div class="dur-opt" onclick="selDur(this,'24h')">24 horas</div>
+        <div class="dur-opt" onclick="selDur(this,'dias')">Días…</div>
+      </div>
+      <div class="days-input" id="days-input">
+        <input type="number" id="rent-days" min="1" max="90" value="2" placeholder="2">
+        <span>día(s) — retorno: <strong id="days-return-lbl"></strong></span>
+      </div>
+    </div>
+    <div class="frow"><label>O fecha/hora de retorno exacta (opcional)</label><input type="datetime-local" id="rent-return"></div>
+    <div class="frow"><label>Nota cliente (opcional)</label>
+      <textarea id="rent-note" placeholder="ej: Juan Pérez, +506 8888-1234, depósito $50..."></textarea>
+    </div>
+    <button class="fbtn purple" onclick="confirmarRent()">🔑 Confirmar en renta</button>
+    <button class="fbtn sec" onclick="cerrar('m-rent')">Cancelar</button>
+  </div>
+</div>
+
+<!-- DEVOLVER -->
+<div class="mbg" id="m-return" onclick="if(event.target===this)cerrar('m-return')">
+  <div class="modal"><div class="mh"></div>
+    <h3>🔄 Devolver — <span id="return-nom"></span></h3>
+    <div class="frow"><label>Estado al regresar</label>
+      <select id="return-est">
+        <option value="disponible">✅ Disponible — sin daños</option>
+        <option value="mantenimiento">🔧 Necesita revisión</option>
+        <option value="accidente">🔴 Con daños — registrar reparación</option>
+      </select>
+    </div>
+    <div class="frow"><label>Nota (opcional)</label><textarea id="return-note" placeholder="ej: rasguño leve en guardabarros..."></textarea></div>
+    <button class="fbtn success" onclick="confirmarReturn()">✅ Confirmar devolución</button>
+    <button class="fbtn sec" onclick="cerrar('m-return')">Cancelar</button>
+  </div>
+</div>
+
+<!-- SOLICITUD MANTENIMIENTO (Atelier → Boutique) -->
+<div class="mbg" id="m-req-maint" onclick="if(event.target===this)cerrar('m-req-maint')">
+  <div class="modal"><div class="mh"></div>
+    <h3>🔧 Solicitar mantenimiento — <span id="reqm-nom"></span></h3>
+    <p style="font-size:12px;color:var(--sub);margin-bottom:14px">La boutique validará con instrucciones antes de que aparezca en tus tareas.</p>
+    <div class="frow"><label>¿Qué hay que hacer?</label>
+      <textarea id="reqm-desc" placeholder="ej: cambio aceite + filtro, revisar correa..."></textarea>
+    </div>
+    <button class="fbtn" style="background:var(--am);color:#fff" onclick="guardarReqMaint()">📤 Enviar a boutique</button>
+    <button class="fbtn sec" onclick="cerrar('m-req-maint')">Cancelar</button>
+  </div>
+</div>
+
+<!-- VALIDAR MANTENIMIENTO (Boutique) -->
+<div class="mbg" id="m-val-maint" onclick="if(event.target===this)cerrar('m-val-maint')">
+  <div class="modal"><div class="mh"></div>
+    <h3>✅ Validar mantenimiento</h3>
+    <p style="font-size:12px;color:var(--sub);margin-bottom:4px">Vehículo : <strong id="valm-nom"></strong></p>
+    <p style="font-size:12px;color:var(--sub);margin-bottom:14px">Solicitud : <span id="valm-desc" style="color:var(--txt)"></span></p>
+    <div class="frow"><label>Instrucciones pour l'atelier (optionnel)</label>
+      <textarea id="valm-note" placeholder="ej: poner solo 2L de aceite, cambiar el joint, usar filtro genérico..."></textarea>
+    </div>
+    <button class="fbtn success" onclick="validarMaint()">✅ Validar — pasar a mantenimiento</button>
+    <button class="fbtn sec" onclick="cerrar('m-val-maint')">Cancelar</button>
+  </div>
+</div>
+
+<!-- PRESET — nouvelle création avec sélection véhicules + dates -->
+<div class="mbg" id="m-preset" onclick="if(event.target===this)cerrar('m-preset')">
+  <div class="modal"><div class="mh"></div><h3>⚙️ Nuevo preajuste de mantenimiento</h3>
+    <div class="frow"><label>Nombre del preajuste</label><input type="text" id="pr-nom" placeholder="ej: Cambio aceite + filtro"></div>
+    <div class="frow"><label>Instrucciones para el atelier</label>
+      <textarea id="pr-desc" placeholder="ej: 2L aceite 10W-40, cambiar filtro aceite, revisar nivel frenos..."></textarea>
+    </div>
+    <div class="frow"><label>Intervalo (días entre cada servicio)</label>
+      <div class="rec-grid" id="pr-rec-grid">
+        <div class="ro sel" onclick="selRecP(this,'30')">30 días</div>
+        <div class="ro" onclick="selRecP(this,'60')">60 días</div>
+        <div class="ro" onclick="selRecP(this,'90')">3 meses</div>
+        <div class="ro" onclick="selRecP(this,'180')">6 meses</div>
+        <div class="ro" onclick="selRecP(this,'365')">1 año</div>
+        <div class="ro" onclick="selRecP(this,'730')">2 años</div>
+      </div>
+    </div>
+    <div class="frow">
+      <label>Seleccionar vehículos y fecha del último servicio</label>
+      <div class="veh-sel-list" id="pr-veh-list"></div>
+    </div>
+    <button class="fbtn" onclick="guardarPreset()">Guardar preajuste</button>
+    <button class="fbtn sec" onclick="cerrar('m-preset')">Cancelar</button>
+  </div>
+</div>
+
+<!-- BAJA -->
+<div class="mbg" id="m-baja" onclick="if(event.target===this)cerrar('m-baja')">
+  <div class="modal"><div class="mh"></div>
+    <h3>Dar de baja — <span id="baja-nom"></span></h3>
+    <p style="font-size:13px;color:var(--sub);margin-bottom:16px">¿Motivo?</p>
+    <button class="fbtn dng" style="margin:0 0 9px" onclick="confirmarBaja('vendido')">💸 Vendido</button>
+    <button class="fbtn dng" style="margin:0 0 9px" onclick="confirmarBaja('robado')">🚨 Robado</button>
+    <button class="fbtn dng" style="margin:0" onclick="confirmarBaja('retirado')">🗑 Retirado / irreparable</button>
+    <button class="fbtn sec" onclick="cerrar('m-baja')">Cancelar</button>
+  </div>
+</div>
+
+<!-- Firebase compat SDK (no ES modules needed) -->
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-database-compat.js"></script>
+<script>
+  const _firebaseConfig = {
+    apiKey: "AIzaSyBip-BI1LA-9Ik46NUh1XMkHqVQzIzc8NI",
+    authDomain: "el-cactus-2026-2.firebaseapp.com",
+    databaseURL: "https://el-cactus-2026-2-default-rtdb.firebaseio.com",
+    projectId: "el-cactus-2026-2",
+    storageBucket: "el-cactus-2026-2.firebasestorage.app",
+    messagingSenderId: "94451931145",
+    appId: "1:94451931145:web:fca648316fdebc8cf1c0d8"
+  };
+  firebase.initializeApp(_firebaseConfig);
+  window._fbDb = firebase.database();
+</script>
+
+<script>
+/* ══ FIREBASE SYNC ══ */
+function syncToFirebase() {
+  if (!window._fbDb) return;
+  const state = { flota, reparaciones, tareas, plan, presets, maintReqs };
+  window._fbDb.ref('elcactus').set(state).catch(e => console.warn('Firebase write error:', e));
+}
+
+function startFirebaseListener() {
+  if (!window._fbDb) { setSyncState('error', 'Sin conexión — modo local'); return; }
+  window._fbDb.ref('elcactus').on('value', (snapshot) => {
+    const data = snapshot.val();
+    if (!data) { syncToFirebase(); return; }
+    flota        = data.flota        || flota;
+    reparaciones = data.reparaciones || reparaciones;
+    tareas       = data.tareas       || tareas;
+    plan         = data.plan         || plan;
+    presets      = data.presets      || presets;
+    maintReqs    = data.maintReqs    || maintReqs;
+    renderAll();
+    setSyncState('connected', 'Sincronizado ✓');
+  }, (error) => {
+    setSyncState('error', 'Sin conexión — modo local');
+  });
+}
+
+/* ══ UTILS ══ */
+const M=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const D=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+const hoy=new Date();
+document.getElementById('hdr-date').textContent=`${D[hoy.getDay()]} ${hoy.getDate()} ${M[hoy.getMonth()]} ${hoy.getFullYear()}`;
+function fmt(d){return`${d.getDate()} ${M[d.getMonth()]}`}
+function proxN(n){const d=new Date(hoy);d.setDate(d.getDate()+n);return fmt(d)}
+function abrir(id){document.getElementById(id).classList.add('open')}
+function cerrar(id){document.getElementById(id).classList.remove('open')}
+function showToast(msg='✅ Guardado'){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2400)}
+function setSyncState(state,msg){
+  const dot=document.getElementById('sync-dot');
+  const lbl=document.getElementById('sync-lbl');
+  if(dot){dot.className='sync-dot '+(state==='connected'?'connected':state==='error'?'error':'loading');}
+  if(lbl)lbl.textContent=msg;
+}
+
+/* ══ STORAGE ══ */
+// localStorage as local cache
+const KEYS={flota:'ec_fl3',rep:'ec_rep3',plan:'ec_plan3',tareas:'ec_tar3',presets:'ec_pre3',mreqs:'ec_mreq3'};
+function saveLocal(k,d){try{localStorage.setItem(KEYS[k],JSON.stringify(d))}catch(e){}}
+function loadLocal(k){try{const r=localStorage.getItem(KEYS[k]);if(r)return JSON.parse(r)}catch(e){}return null}
+// save() now writes to Firebase AND local cache
+function save(k,d){
+  saveLocal(k,d);
+  syncToFirebase();
+}
+function load(k){return loadLocal(k);}
+
+/* ══ STATE ══ */
+let rol='atelier',hechosHoy=0,vTipoSel='quad',recSelP='30',editVehIdx=null,bajaIdx=null;
+let rentIdx=null,returnIdx=null,reqMaintIdx=null,valMaintIdx=null,durSel='4h',filtroFlota='all';
+// preset veh selections: {nomVeh: {sel:bool, lastDate:''}}
+let presetVehSel={};
+
+/* ══ DEFAULT DATA ══ */
+const DF=[
+  {id:1,tipo:'quad',nom:'Quad #9',placa:'',estado:'disponible',notes:'',dekra_date:'',dekra_notas:'',rent:null},
+  {id:2,tipo:'quad',nom:'Quad #19',placa:'',estado:'disponible',notes:'',dekra_date:'',dekra_notas:'',rent:null},
+  {id:3,tipo:'quad',nom:'Quad #21',placa:'',estado:'accidente',notes:'',dekra_date:'',dekra_notas:'',rent:null},
+  {id:4,tipo:'quad',nom:'Quad #28',placa:'',estado:'accidente',notes:'',dekra_date:'',dekra_notas:'',rent:null},
+  {id:5,tipo:'quad',nom:'Quad #18',placa:'',estado:'disponible',notes:'',dekra_date:'',dekra_notas:'',rent:null},
+  {id:6,tipo:'scooter',nom:'Scooter #1',placa:'',estado:'disponible',notes:'',dekra_date:'',dekra_notas:'',rent:null},
+  {id:7,tipo:'scooter',nom:'Scooter #2',placa:'',estado:'disponible',notes:'',dekra_date:'',dekra_notas:'',rent:null},
+  {id:8,tipo:'scooter',nom:'Scooter #3',placa:'',estado:'disponible',notes:'',dekra_date:'',dekra_notas:'',rent:null},
+  {id:9,tipo:'scooter',nom:'Scooter #4',placa:'',estado:'mantenimiento',notes:'',dekra_date:'',dekra_notas:'',rent:null},
+  {id:10,tipo:'scooter',nom:'Scooter #16',placa:'',estado:'disponible',notes:'',dekra_date:'',dekra_notas:'',rent:null},
+];
+const DR=[
+  {id:1,veh:'Quad #21',fecha:'12 may',diag:'Belt de transmisión roto + daños mecánicos',piezas:'Belt transmisión ~$200, rodamiento horquilla',fase:1},
+  {id:2,veh:'Quad #28',fecha:'14 may',diag:'Choque lateral — carrocería dañada',piezas:'Plástico lateral izq, tornillería carrocería',fase:0},
+];
+const DT=[
+  {id:1,veh:'Quad #19',desc:'Cambio de aceite + filtro',prio:'p2',piezas:'Filtro aceite, aceite 10W-40',hecho:false,repId:null},
+  {id:2,veh:'Quad #9',desc:'Ruido diferencial — bearing #24',prio:'p2',piezas:'Bearing diff #24 ₡30.100',hecho:false,repId:null},
+  {id:3,veh:'Scooter #2',desc:'Revisión frenos + llanta delantera',prio:'p3',piezas:'',hecho:false,repId:null},
+];
+const DP=[
+  {id:1,veh:'Quad #19',tipo:'Cambio aceite + filtro',fecha:proxN(3),notas:'10W-40'},
+  {id:2,veh:'Quad #9',tipo:'Bearing diff #24',fecha:proxN(4),notas:''},
+  {id:3,veh:'Scooter #3',tipo:'Revisión general',fecha:proxN(10),notas:''},
+  {id:4,veh:'Quad #18',tipo:'Cambio llantas',fecha:proxN(17),notas:''},
+];
+
+let flota=load('flota')||DF;
+let reparaciones=load('rep')||DR;
+let tareas=load('tareas')||DT;
+let plan=load('plan')||DP;
+let presets=load('presets')||[
+  {id:1,nom:'Cambio aceite + filtro',desc:'2L aceite 10W-40, cambiar filtro aceite, revisar nivel frenos',rec:90,vehs:[{nom:'Quad #9',lastDate:'2025-02-15'},{nom:'Quad #18',lastDate:'2025-01-10'}]},
+];
+let maintReqs=load('mreqs')||[];
+
+/* ══ DEKRA ══ */
+function dekraStatus(d){
+  if(!d)return null;
+  const last=new Date(d),next=new Date(d);next.setFullYear(next.getFullYear()+2);
+  const days=Math.ceil((next-hoy)/86400000);
+  if(days<0)return{label:'⚠️ Dekra VENCIDA',cls:'b-red',days};
+  if(days<90)return{label:`⚠️ Dekra en ${days}d`,cls:'b-am',days};
+  return{label:'✅ Dekra OK',cls:'b-te',days};
+}
+
+/* ══ PRESET: compute next service from lastDate + rec ══ */
+function nextServiceDate(lastDateStr, recDias){
+  if(!lastDateStr)return'Por definir';
+  const d=new Date(lastDateStr);d.setDate(d.getDate()+parseInt(recDias));
+  return fmt(d);
+}
+function daysUntilService(lastDateStr, recDias){
+  if(!lastDateStr)return 9999;
+  const d=new Date(lastDateStr);d.setDate(d.getDate()+parseInt(recDias));
+  return Math.ceil((d-hoy)/86400000);
+}
+
+/* ══ ROL / NAV ══ */
+function setRol(r){
+  rol=r;
+  ['atelier','boutique'].forEach(x=>document.getElementById('r-'+x).classList.toggle('act',x===r));
+  const isA=r==='atelier';
+  document.getElementById('bnav').className='bnav-wrap '+(isA?'n4':'b3');
+  ['bn-t','bn-s','bn-f','bn-add'].forEach(id=>document.getElementById(id).style.display=isA?'':'none');
+  ['bn-b','bn-fb','bn-pr'].forEach(id=>document.getElementById(id).style.display=isA?'none':'');
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('act'));
+  document.querySelectorAll('.bn').forEach(b=>b.classList.remove('act'));
+  if(isA){document.getElementById('pg-tareas').classList.add('act');document.getElementById('bn-t').classList.add('act');}
+  else{document.getElementById('pg-boutique').classList.add('act');document.getElementById('bn-b').classList.add('act');}
+  renderAll();
+}
+function irA(p){
+  document.querySelectorAll('.page').forEach(x=>x.classList.remove('act'));
+  document.querySelectorAll('.bn').forEach(x=>x.classList.remove('act'));
+  const pm={tareas:'pg-tareas',serv:'pg-serv','flota-n':'pg-flota-n',boutique:'pg-boutique','flota-b':'pg-flota-b',presets:'pg-presets'};
+  const bm={tareas:'bn-t',serv:'bn-s','flota-n':'bn-f',boutique:'bn-b','flota-b':'bn-fb',presets:'bn-pr'};
+  document.getElementById(pm[p]).classList.add('act');
+  const b=document.getElementById(bm[p]);if(b)b.classList.add('act');
+}
+function setFiltro(f){
+  filtroFlota=f;
+  document.querySelectorAll('[id^="ftab-"]').forEach(b=>b.classList.remove('sel'));
+  document.getElementById('ftab-'+f)?.classList.add('sel');
+  renderFlotaB();
+}
+
+/* ══ FORM HELPERS ══ */
+function fillSel(id){const el=document.getElementById(id);if(el)el.innerHTML=flota.map(v=>`<option>${v.nom}</option>`).join('')}
+function selTag(el,grp){document.querySelectorAll(`#${grp} .tag`).forEach(t=>t.classList.remove('sel'));el.classList.add('sel');if(grp==='s-tags')document.getElementById('s-otro-row').style.display=el.textContent==='Otro'?'block':'none'}
+function selVT(t){vTipoSel=t;document.getElementById('vt-quad').classList.toggle('sel',t==='quad');document.getElementById('vt-scooter').classList.toggle('sel',t==='scooter')}
+function selRecP(el,v){document.querySelectorAll('#pr-rec-grid .ro').forEach(r=>r.classList.remove('sel'));el.classList.add('sel');recSelP=v}
+
+/* Durée location */
+function selDur(el,v){
+  durSel=v;
+  document.querySelectorAll('.dur-opt').forEach(d=>d.classList.remove('sel'));
+  el.classList.add('sel');
+  const daysRow=document.getElementById('days-input');
+  if(v==='dias'){daysRow.classList.add('show');updateDaysLabel();}
+  else daysRow.classList.remove('show');
+}
+function updateDaysLabel(){
+  const days=parseInt(document.getElementById('rent-days').value)||1;
+  const d=new Date(Date.now()+days*86400000);
+  document.getElementById('days-return-lbl').textContent=fmt(d);
+}
+function durToMs(v){
+  if(v==='4h')return 4*3600000;
+  if(v==='8h')return 8*3600000;
+  if(v==='24h')return 86400000;
+  if(v==='dias'){const days=parseInt(document.getElementById('rent-days').value)||1;return days*86400000;}
+  return 86400000;
+}
+function rentReturnLabel(rent){
+  if(!rent)return'';
+  const d=new Date(rent.returnTs),diff=d-Date.now();
+  if(diff<0)return'⚠️ Vencida';
+  const h=Math.floor(diff/3600000);
+  if(h<24)return`Retorno en ${h}h`;
+  return`Retorno ${fmt(d)}`;
+}
+
+function abrirServ(){
+  fillSel('s-veh');
+  document.getElementById('s-fecha').value=hoy.toISOString().split('T')[0];
+  document.querySelectorAll('#s-tags .tag').forEach((e,i)=>e.classList.toggle('sel',i===0));
+  document.getElementById('s-otro-row').style.display='none';
+  abrir('m-serv');
+}
+function abrirFlota(){
+  editVehIdx=null;
+  document.getElementById('flota-modal-h').textContent='🏍 Agregar vehículo';
+  ['fv-nom','fv-placa','fv-dekra-notas','fv-notes'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('fv-est').value='disponible';
+  document.getElementById('fv-dekra-date').value='';
+  selVT('quad');abrir('m-flota');
+}
+function editarVeh(i){
+  editVehIdx=i;const v=flota[i];
+  document.getElementById('flota-modal-h').textContent='✏️ Editar vehículo';
+  document.getElementById('fv-nom').value=v.nom;
+  document.getElementById('fv-placa').value=v.placa||'';
+  document.getElementById('fv-est').value=v.estado;
+  document.getElementById('fv-dekra-date').value=v.dekra_date||'';
+  document.getElementById('fv-dekra-notas').value=v.dekra_notas||'';
+  document.getElementById('fv-notes').value=v.notes||'';
+  selVT(v.tipo);abrir('m-flota');
+}
+function bajaVeh(i){bajaIdx=i;document.getElementById('baja-nom').textContent=flota[i].nom;abrir('m-baja')}
+function abrirRent(i){
+  rentIdx=i;
+  document.getElementById('rent-nom').textContent=flota[i].nom;
+  document.getElementById('rent-note').value='';
+  document.getElementById('rent-return').value='';
+  durSel='4h';
+  document.querySelectorAll('.dur-opt').forEach((d,j)=>d.classList.toggle('sel',j===0));
+  document.getElementById('days-input').classList.remove('show');
+  abrir('m-rent');
+}
+function abrirReturn(i){returnIdx=i;document.getElementById('return-nom').textContent=flota[i].nom;document.getElementById('return-note').value='';document.getElementById('return-est').value='disponible';abrir('m-return')}
+function abrirReqMaint(i){reqMaintIdx=i;document.getElementById('reqm-nom').textContent=flota[i].nom;document.getElementById('reqm-desc').value='';abrir('m-req-maint')}
+function abrirValMaint(reqId){
+  valMaintIdx=reqId;
+  const r=maintReqs.find(x=>x.id===reqId);
+  if(r){document.getElementById('valm-nom').textContent=r.veh;document.getElementById('valm-desc').textContent=r.desc;document.getElementById('valm-note').value='';}
+  abrir('m-val-maint');
+}
+function abrirPreset(){
+  document.getElementById('pr-nom').value='';
+  document.getElementById('pr-desc').value='';
+  recSelP='30';
+  document.querySelectorAll('#pr-rec-grid .ro').forEach((e,i)=>e.classList.toggle('sel',i===0));
+  // build veh selector
+  presetVehSel={};
+  flota.forEach(v=>presetVehSel[v.nom]={sel:false,lastDate:''});
+  renderPresetVehList();
+  abrir('m-preset');
+}
+function renderPresetVehList(){
+  document.getElementById('pr-veh-list').innerHTML=flota.map(v=>`
+    <div class="veh-sel-item" id="pvsel-${v.id}">
+      <div class="veh-sel-check ${presetVehSel[v.nom]?.sel?'sel':''}" onclick="togglePresetVeh('${v.nom}',${v.id})">${presetVehSel[v.nom]?.sel?'<i class="ti ti-check"></i>':''}</div>
+      <div class="veh-sel-info">
+        <div class="veh-sel-name">${v.tipo==='quad'?'🏍':'🛵'} ${v.nom}</div>
+        <div class="veh-sel-date">
+          <input type="date" placeholder="Último servicio" id="pvdate-${v.id}"
+            value="${presetVehSel[v.nom]?.lastDate||''}"
+            ${presetVehSel[v.nom]?.sel?'':'disabled'}
+            onchange="updatePresetVehDate('${v.nom}',this.value)"
+            style="opacity:${presetVehSel[v.nom]?.sel?'1':'0.4'}">
+        </div>
+      </div>
+    </div>`).join('');
+}
+function togglePresetVeh(nom,vid){
+  presetVehSel[nom]={...presetVehSel[nom],sel:!presetVehSel[nom]?.sel};
+  const input=document.getElementById('pvdate-'+vid);
+  if(input){input.disabled=!presetVehSel[nom].sel;input.style.opacity=presetVehSel[nom].sel?'1':'0.4';}
+  const chk=document.querySelector(`#pvsel-${vid} .veh-sel-check`);
+  if(chk){chk.classList.toggle('sel',presetVehSel[nom].sel);chk.innerHTML=presetVehSel[nom].sel?'<i class="ti ti-check"></i>':'';}
+}
+function updatePresetVehDate(nom,val){presetVehSel[nom]={...presetVehSel[nom],lastDate:val}}
+
+/* ══ ACTIONS ══ */
+function guardarRep(){
+  const veh=document.getElementById('a-veh').value;
+  const diag=document.getElementById('a-diag').value||'Sin descripción';
+  const piezas=document.getElementById('a-piezas').value;
+  reparaciones.push({id:Date.now(),veh,fecha:fmt(hoy),diag,piezas,fase:0});
+  const v=flota.find(x=>x.nom===veh);if(v){v.estado='accidente';v.rent=null;}
+  cerrar('m-rep');document.getElementById('a-diag').value='';document.getElementById('a-piezas').value='';
+  save('rep',reparaciones);save('flota',flota);showToast('📤 Reparación enviada a boutique');renderAll();
+}
+function guardarServ(){
+  const veh=document.getElementById('s-veh').value;
+  const tipoEl=document.querySelector('#s-tags .tag.sel');
+  const tipo=tipoEl?.textContent==='Otro'?document.getElementById('s-otro').value:(tipoEl?.textContent||'Servicio');
+  const d=new Date(document.getElementById('s-fecha').value);
+  const notas=document.getElementById('s-notas').value;
+  plan.push({id:Date.now(),veh,tipo,fecha:fmt(d),notas});
+  cerrar('m-serv');save('plan',plan);showToast();renderAll();
+}
+function guardarRev(){
+  const veh=document.getElementById('r-veh').value;
+  const desc=document.getElementById('r-desc').value||'Revisión';
+  const prio=document.getElementById('r-prio').value;
+  tareas.push({id:Date.now(),veh,desc,prio,piezas:'',hecho:false,repId:null});
+  cerrar('m-rev');document.getElementById('r-desc').value='';save('tareas',tareas);showToast();renderAll();
+}
+function guardarVeh(){
+  const nom=document.getElementById('fv-nom').value.trim();if(!nom)return;
+  const obj={id:editVehIdx!==null?flota[editVehIdx].id:Date.now(),tipo:vTipoSel,nom,placa:document.getElementById('fv-placa').value.trim(),estado:document.getElementById('fv-est').value,notes:document.getElementById('fv-notes').value.trim(),dekra_date:document.getElementById('fv-dekra-date').value,dekra_notas:document.getElementById('fv-dekra-notas').value,rent:editVehIdx!==null?flota[editVehIdx].rent:null};
+  if(editVehIdx!==null)flota[editVehIdx]=obj;else flota.push(obj);
+  if(obj.dekra_date&&!plan.find(p=>p.veh===nom&&p.tipo==='Dekra')){const next=new Date(obj.dekra_date);next.setFullYear(next.getFullYear()+2);plan.push({id:Date.now()+1,veh:nom,tipo:'Dekra',fecha:fmt(next),notas:'Control técnico Dekra (2 años)'});}
+  cerrar('m-flota');save('flota',flota);save('plan',plan);showToast();renderAll();
+}
+function confirmarBaja(){if(bajaIdx!==null){flota.splice(bajaIdx,1);bajaIdx=null;}cerrar('m-baja');save('flota',flota);showToast('🗑 Vehículo dado de baja');renderAll()}
+function confirmarRent(){
+  if(rentIdx===null)return;
+  const v=flota[rentIdx];
+  const custom=document.getElementById('rent-return').value;
+  const returnTs=custom?new Date(custom).getTime():Date.now()+durToMs(durSel);
+  v.rent={returnTs,note:document.getElementById('rent-note').value.trim()};
+  v.estado='alquiler';
+  cerrar('m-rent');save('flota',flota);showToast(`🔑 ${v.nom} en renta`);renderAll();
+}
+function confirmarReturn(){
+  if(returnIdx===null)return;
+  const v=flota[returnIdx];const est=document.getElementById('return-est').value;const note=document.getElementById('return-note').value.trim();
+  v.rent=null;v.estado=est;if(note)v.notes=(v.notes?v.notes+' | ':'')+note;
+  if(est==='accidente'){fillSel('a-veh');document.getElementById('a-veh').value=v.nom;}
+  cerrar('m-return');save('flota',flota);showToast(`✅ ${v.nom} devuelto`);renderAll();
+  if(est==='accidente')abrir('m-rep');
+}
+function guardarReqMaint(){
+  if(reqMaintIdx===null)return;
+  const v=flota[reqMaintIdx];const desc=document.getElementById('reqm-desc').value||'Mantenimiento';
+  maintReqs.push({id:Date.now(),veh:v.nom,desc,fecha:fmt(hoy),estado:'pendiente',nota:''});
+  cerrar('m-req-maint');save('mreqs',maintReqs);showToast('📤 Solicitud enviada a boutique');renderAll();
+}
+function validarMaint(){
+  if(valMaintIdx===null)return;
+  const r=maintReqs.find(x=>x.id===valMaintIdx);
+  if(r){r.estado='validado';r.nota=document.getElementById('valm-note').value.trim();
+    const v=flota.find(x=>x.nom===r.veh);if(v)v.estado='mantenimiento';
+    tareas.push({id:Date.now(),veh:r.veh,desc:r.desc+(r.nota?` — ${r.nota}`:''),prio:'p2',piezas:'',hecho:false,repId:null});}
+  cerrar('m-val-maint');save('mreqs',maintReqs);save('flota',flota);save('tareas',tareas);showToast('✅ Mantenimiento validado — atelier notificado');renderAll();
+}
+function guardarPreset(){
+  const nom=document.getElementById('pr-nom').value.trim();if(!nom)return;
+  const desc=document.getElementById('pr-desc').value.trim();
+  const rec=parseInt(recSelP)||30;
+  const vehs=Object.entries(presetVehSel).filter(([,v])=>v.sel).map(([n,v])=>({nom:n,lastDate:v.lastDate||''}));
+  presets.push({id:Date.now(),nom,desc,rec,vehs});
+  cerrar('m-preset');save('presets',presets);showToast('⚙️ Preajuste guardado');renderAll();
+}
+function eliminarPreset(i){presets.splice(i,1);save('presets',presets);showToast('🗑 Eliminado');renderPresets()}
+function aplicarPresetAhora(i){
+  // trigger maintenance requests for all selected vehs where service is due
+  const p=presets[i];let count=0;
+  p.vehs.forEach(pv=>{
+    const days=daysUntilService(pv.lastDate,p.rec);
+    if(days<=7&&!maintReqs.find(r=>r.veh===pv.nom&&r.estado==='pendiente'&&r.desc.includes(p.nom))){
+      maintReqs.push({id:Date.now()+Math.random(),veh:pv.nom,desc:`${p.nom}: ${p.desc}`,fecha:fmt(hoy),estado:'pendiente',nota:''});count++;
+    }
+  });
+  save('mreqs',maintReqs);
+  showToast(count>0?`📤 ${count} solicitud(es) enviada(s)`:'ℹ️ Ningún vehículo requiere servicio urgente');renderAll();
+}
+function validarPedido(id){const r=reparaciones.find(x=>x.id===id);if(r&&r.fase===0)r.fase=1;save('rep',reparaciones);showToast('📦 Pedido confirmado');renderAll()}
+function piezasRecibidas(id){
+  const r=reparaciones.find(x=>x.id===id);
+  if(r&&r.fase===1){r.fase=2;tareas.push({id:Date.now(),veh:r.veh,desc:`Reparar: ${r.diag}`,prio:'p1',piezas:r.piezas,hecho:false,repId:id});}
+  save('rep',reparaciones);save('tareas',tareas);showToast('✅ Atelier notificado');renderAll();
+}
+function toggleTarea(id){
+  const t=tareas.find(x=>x.id===id);if(!t)return;
+  t.hecho=!t.hecho;hechosHoy+=(t.hecho?1:-1);if(hechosHoy<0)hechosHoy=0;
+  if(t.hecho&&t.repId){const r=reparaciones.find(x=>x.id===t.repId);if(r){r.fase=3;const v=flota.find(x=>x.nom===r.veh);if(v&&v.estado==='accidente')v.estado='disponible';}save('rep',reparaciones);save('flota',flota);}
+  save('tareas',tareas);showToast('✅ Guardado');renderAll();
+}
+function marcarServHecho(i){plan.splice(i,1);save('plan',plan);showToast();renderPlan()}
+function eliminarServ(i){plan.splice(i,1);save('plan',plan);showToast();renderPlan()}
+function marcarMaintListo(i){const v=flota[i];v.estado='disponible';maintReqs.filter(r=>r.veh===v.nom&&r.estado==='validado').forEach(r=>r.estado='completado');save('flota',flota);save('mreqs',maintReqs);showToast(`✅ ${v.nom} disponible`);renderAll()}
+
+/* ══ RENDER ══ */
+const FASE=[
+  {badge:'b-red',txt:'⏳ Esperando pedido boutique'},
+  {badge:'b-am',txt:'📦 Piezas pedidas — en camino'},
+  {badge:'b-blue',txt:'🔧 Piezas llegaron — atelier repara'},
+  {badge:'b-te',txt:'✅ Reparado'},
+];
+const EM={disponible:{l:'✅ Disponible',c:'b-te'},mantenimiento:{l:'🔧 Mantenimiento',c:'b-am'},accidente:{l:'🔴 Reparación',c:'b-red'},alquiler:{l:'🔑 En renta',c:'b-pur'}};
+
+function renderBannerN(){
+  const urg=tareas.filter(t=>t.prio==='p1'&&!t.hecho).length;
+  const tot=tareas.filter(t=>!t.hecho).length;
+  const b=document.getElementById('banner-n'),tx=document.getElementById('banner-n-txt');
+  if(urg>0){b.className='banner rojo';tx.textContent=`${urg} tarea${urg>1?'s':''} urgente${urg>1?'s':''} — hazlas primero`;}
+  else if(tot>0){b.className='banner naranja';tx.textContent=`Hola 👋  ${tot} tarea${tot>1?'s':''} pendiente${tot>1?'s':''}`;}
+  else{b.className='banner verde';tx.textContent='¡Todo al día! Buen trabajo 💪';}
+  document.getElementById('sn-rep').textContent=reparaciones.filter(r=>r.fase<3).length;
+  document.getElementById('sn-mant').textContent=plan.length;
+  document.getElementById('sn-done').textContent=hechosHoy;
+  document.getElementById('sn-rent').textContent=flota.filter(v=>v.estado==='alquiler').length;
+}
+function renderRepAtelier(){
+  const vis=reparaciones.filter(r=>r.fase<3);
+  document.getElementById('rep-atelier').innerHTML=vis.map(r=>{
+    const fi=FASE[r.fase];const waiting=r.fase<2;
+    return`<div class="card ${r.fase<2?'hot':''}">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:6px">
+        <div><div class="cv">${r.veh}</div><div style="font-size:11px;color:var(--sub)">Desde ${r.fecha}</div></div>
+        <span class="badge ${fi.badge}">${fi.txt}</span>
+      </div>
+      <div class="cd" style="margin-bottom:6px">${r.diag}</div>
+      ${r.piezas?`<div class="ac-piezas"><div class="ac-piezas-lbl">Piezas</div>${r.piezas}</div>`:''}
+      ${waiting?`<button class="abtn muted" disabled>⏳ ${r.fase===0?'Boutique confirma el pedido...':'Esperando llegada de piezas...'}</button>`
+      :`<div style="background:var(--tel);border-radius:9px;padding:9px 12px;font-size:12px;color:var(--te);font-weight:600;text-align:center">✅ Piezas recibidas — la tarea está en tu lista</div>`}
+    </div>`;
+  }).join('')||'<div class="empty">Sin reparaciones activas 🎉</div>';
+}
+function renderTareasAtelier(){
+  const PL={p1:'Urgente',p2:'Esta sem.',p3:'OK'};
+  const sorted=[...tareas].sort((a,b)=>a.hecho-b.hecho||(a.prio>b.prio?1:-1));
+  document.getElementById('task-atelier').innerHTML=sorted.map(t=>`
+    <div class="card card-row ${t.hecho?'done':''}">
+      <div class="chk ${t.hecho?'ok':''}" onclick="toggleTarea(${t.id})">${t.hecho?'<i class="ti ti-check"></i>':''}</div>
+      <div style="flex:1"><div class="cv">${t.veh}</div><div class="cd">${t.desc}</div>${t.piezas?`<div class="cp">📦 ${t.piezas}</div>`:''}</div>
+      <span class="badge ${t.prio==='p1'?'b-red':t.prio==='p2'?'b-am':'b-te'}">${PL[t.prio]}</span>
+    </div>`).join('')||'<div class="empty">Sin tareas pendientes 🎉</div>';
+}
+function renderPlan(){
+  document.getElementById('plan-list').innerHTML=plan.map((p,i)=>`
+    <div class="prow">
+      <div class="pi"><div class="pv">${p.veh}</div><div class="pt">${p.tipo}${p.notas?' · '+p.notas:''}</div></div>
+      <div style="text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:5px">
+        <div style="font-size:12px;font-weight:600">${p.fecha}</div>
+        <div style="display:flex;gap:5px">
+          <div class="icon-btn" onclick="marcarServHecho(${i})"><i class="ti ti-check"></i></div>
+          <div class="icon-btn del" onclick="eliminarServ(${i})"><i class="ti ti-trash"></i></div>
+        </div>
+      </div>
+    </div>`).join('')||'<div class="empty">Sin servicios planificados</div>';
+}
+function renderFlotaAtelier(){
+  document.getElementById('flota-atelier').innerHTML=flota.map(v=>{
+    const dk=dekraStatus(v.dekra_date);
+    const rentLbl=v.estado==='alquiler'&&v.rent?rentReturnLabel(v.rent):'';
+    return`<div class="fveh${v.estado==='alquiler'?' alquiler':dk&&dk.days<0?' dekra-expired':dk&&dk.days<90?' dekra-soon':''}">
+      <div class="fveh-top">
+        <div class="fveh-ico ${v.tipo}">${v.tipo==='quad'?'🏍':'🛵'}</div>
+        <div style="flex:1">
+          <div class="fv-name">${v.nom}</div>
+          <div class="fv-det">
+            <span class="badge ${EM[v.estado]?.c||'b-gray'}">${EM[v.estado]?.l||v.estado}</span>
+            ${dk?`<span class="badge ${dk.cls}" style="font-size:10px">${dk.label}</span>`:''}
+            ${rentLbl?`<span style="font-size:11px;color:var(--pur);font-weight:600">${rentLbl}</span>`:''}
+          </div>
+        </div>
+      </div>
+      ${v.rent&&v.rent.note?`<div class="fv-alquiler-info">📋 ${v.rent.note}</div>`:''}
+      ${v.notes?`<div class="fv-notes">📝 ${v.notes}</div>`:''}
+    </div>`;
+  }).join('');
+}
+function renderFlotaB(){
+  const list=filtroFlota==='all'?flota:flota.filter(v=>filtroFlota==='alquiler'?v.estado==='alquiler':v.estado===filtroFlota);
+  document.getElementById('flota-boutique').innerHTML=list.map((v)=>{
+    const i=flota.indexOf(v);const dk=dekraStatus(v.dekra_date);
+    const rentLbl=v.estado==='alquiler'&&v.rent?rentReturnLabel(v.rent):'';
+    const cls=v.estado==='alquiler'?' alquiler':dk&&dk.days<0?' dekra-expired':dk&&dk.days<90?' dekra-soon':'';
+    return`<div class="fveh${cls}">
+      <div class="fveh-top">
+        <div class="fveh-ico ${v.tipo}">${v.tipo==='quad'?'🏍':'🛵'}</div>
+        <div style="flex:1">
+          <div class="fv-name">${v.nom}${v.placa?` <span style="font-size:10px;color:var(--sub);font-weight:400">${v.placa}</span>`:''}</div>
+          <div class="fv-det">
+            <span class="badge ${EM[v.estado]?.c||'b-gray'}">${EM[v.estado]?.l||v.estado}</span>
+            ${dk?`<span class="badge ${dk.cls}" style="font-size:10px">${dk.label}</span>`:''}
+            ${rentLbl?`<span style="font-size:11px;color:var(--pur);font-weight:600">${rentLbl}</span>`:''}
+          </div>
+        </div>
+      </div>
+      ${v.rent&&v.rent.note?`<div class="fv-alquiler-info">📋 ${v.rent.note}</div>`:''}
+      ${v.notes?`<div class="fv-notes">📝 ${v.notes}</div>`:''}
+      <div class="fv-actions">
+        ${v.estado==='disponible'?`<button class="fv-btn rent" onclick="abrirRent(${i})"><i class="ti ti-key"></i>En renta</button>`:''}
+        ${v.estado==='alquiler'?`<button class="fv-btn return" onclick="abrirReturn(${i})"><i class="ti ti-arrow-back-up"></i>Devolver</button>`:''}
+        ${v.estado==='disponible'?`<button class="fv-btn maint" onclick="abrirReqMaint(${i})"><i class="ti ti-tool"></i>Mant.</button>`:''}
+        ${v.estado==='mantenimiento'?`<button class="fv-btn return" onclick="marcarMaintListo(${i})"><i class="ti ti-check"></i>Listo</button>`:''}
+        <button class="fv-btn edit" onclick="editarVeh(${i})"><i class="ti ti-pencil"></i>Editar</button>
+        <button class="fv-btn baja" onclick="bajaVeh(${i})"><i class="ti ti-x"></i>Baja</button>
+      </div>
+    </div>`;
+  }).join('')||'<div class="empty">Sin vehículos en esta categoría</div>';
+  document.getElementById('bk-dispo').textContent=flota.filter(v=>v.estado==='disponible').length;
+  document.getElementById('bk-rent').textContent=flota.filter(v=>v.estado==='alquiler').length;
+  document.getElementById('bk-rep').textContent=flota.filter(v=>v.estado==='accidente').length;
+  document.getElementById('bk-mant').textContent=flota.filter(v=>v.estado==='mantenimiento').length;
+}
+function renderPendingMaint(){
+  const pending=maintReqs.filter(r=>r.estado==='pendiente');
+  document.getElementById('sec-pending-maint').style.display=pending.length?'flex':'none';
+  document.getElementById('pending-maint-list').innerHTML=pending.map(r=>`
+    <div class="maint-req">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:6px">
+        <div><div class="cv">${r.veh}</div><div style="font-size:11px;color:var(--sub)">${r.fecha}</div></div>
+        <span class="badge b-am">⏳ Pendiente</span>
+      </div>
+      <div class="cd" style="margin-bottom:10px">${r.desc}</div>
+      <button class="abtn primary" onclick="abrirValMaint(${r.id})" style="background:var(--am)">✅ Validar y dar instrucciones</button>
+    </div>`).join('');
+}
+function renderBoutique(){
+  renderFlotaB();renderPendingMaint();
+  document.getElementById('rep-boutique').innerHTML=reparaciones.filter(r=>r.fase<3).map(r=>{
+    const fi=FASE[r.fase];
+    return`<div class="card hot">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:6px">
+        <div><div class="cv">${r.veh}</div><div style="font-size:11px;color:var(--sub)">Desde ${r.fecha}</div></div>
+        <span class="badge ${fi.badge}">${fi.txt}</span>
+      </div>
+      <div class="cd" style="margin-bottom:6px">${r.diag}</div>
+      ${r.piezas?`<div class="ac-piezas"><div class="ac-piezas-lbl">Piezas a pedir</div>${r.piezas}</div>`:''}
+      ${r.fase===0?`<button class="abtn primary" onclick="validarPedido(${r.id})">📦 Pedido enviado — confirmar</button>`:''}
+      ${r.fase===1?`<button class="abtn success" onclick="piezasRecibidas(${r.id})">✅ Piezas llegaron — avisar atelier</button>`:''}
+      ${r.fase===2?`<button class="abtn muted" disabled>🔧 Atelier está reparando...</button>`:''}
+    </div>`;
+  }).join('')||'<div class="empty">Sin reparaciones activas 🎉</div>';
+}
+function renderPresets(){
+  const RL={30:'1 mes',60:'2 meses',90:'3 meses',180:'6 meses',365:'1 año',730:'2 años'};
+  document.getElementById('presets-list').innerHTML=presets.map((p,i)=>{
+    // compute status per veh
+    const urgents=p.vehs?p.vehs.filter(pv=>daysUntilService(pv.lastDate,p.rec)<=14).length:0;
+    const vehsHtml=p.vehs?p.vehs.map(pv=>{
+      const days=daysUntilService(pv.lastDate,p.rec);
+      const next=nextServiceDate(pv.lastDate,p.rec);
+      const cls=days<0?'b-red':days<=14?'b-am':'b-te';
+      return`<div style="display:flex;align-items:center;justify-content:space-between;padding:5px 8px;background:var(--bg2);border-radius:7px;margin-top:4px">
+        <span style="font-size:12px;font-weight:500">${pv.lastDate?flota.find(v=>v.nom===pv.nom)?.tipo==='quad'?'🏍':'🛵':''} ${pv.nom}</span>
+        <span class="badge ${cls}" style="font-size:10px">${days<0?'Vencido':days<=14?`En ${days}d`:next}</span>
+      </div>`;
+    }).join(''):'';
+    return`<div class="preset-card" style="flex-direction:column;align-items:stretch">
+      <div style="display:flex;gap:10px;align-items:flex-start">
+        <div class="preset-ico">⚙️</div>
+        <div style="flex:1">
+          <div class="cv">${p.nom}</div>
+          <div class="cd">${p.desc}</div>
+          <div style="display:flex;gap:6px;margin-top:5px;flex-wrap:wrap">
+            <span class="badge b-gray">🔁 Cada ${RL[p.rec]||p.rec+' días'}</span>
+            ${urgents>0?`<span class="badge b-am">⚠️ ${urgents} veh. requieren servicio</span>`:''}
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:5px;flex-shrink:0">
+          <div class="icon-btn" onclick="aplicarPresetAhora(${i})" title="Aplicar ahora" style="background:var(--aml);color:var(--am);border-color:var(--amm)"><i class="ti ti-player-play"></i></div>
+          <div class="icon-btn del" onclick="eliminarPreset(${i})"><i class="ti ti-trash"></i></div>
+        </div>
+      </div>
+      ${vehsHtml?`<div style="margin-top:8px">${vehsHtml}</div>`:''}
+    </div>`;
+  }).join('')||'<div class="empty">Sin preajustes — crea el primero</div>';
+}
+function renderAll(){renderBannerN();renderRepAtelier();renderTareasAtelier();renderPlan();renderFlotaAtelier();renderBoutique();renderPresets()}
+
+
+
+// Init: load local cache first for instant display, then Firebase takes over
+renderAll();
+setSyncState('loading', 'Conectando...');
+startFirebaseListener();
+</script>
+</body>
+</html>
